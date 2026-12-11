@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Policies — LAURA</title>
+  <meta name="description" content="LAURA's shipping, returns, terms and privacy — written to be read, not scrolled past.">
+  <meta name="theme-color" content="#fff5e4">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script>
+    try {
+      var t = localStorage.getItem("laura-theme")
+        || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.0/+esm",
+      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.15.0/ScrollTrigger/+esm",
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.25/+esm",
+      "@unseenco/taxi": "https://cdn.jsdelivr.net/npm/@unseenco/taxi@1.9.1/+esm"
+    }
+  }
+  </script>
+</head>
+<body>
+  <p id="route-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+  <div data-taxi>
+    <main id="main" data-taxi-view data-page="policies">
+
+      <header class="page-head container">
+        <p class="eyebrow">Policies</p>
+        <h1>The <em>fine print</em>, kept short</h1>
+        <p>Everything below is written to be read, not scrolled past. If anything's unclear, <a href="contact.html">ask us</a> — a person answers.</p>
+        <nav class="policy-jump" aria-label="Policy sections">
+          <a href="#shipping" data-taxi-ignore>Shipping &amp; returns</a>
+          <a href="#terms" data-taxi-ignore>Terms &amp; conditions</a>
+          <a href="#privacy" data-taxi-ignore>Privacy</a>
+        </nav>
+      </header>
+
+      <div class="container policy-body">
+
+        <section id="shipping" class="policy-section">
+          <h2>Shipping <em>&amp; returns</em></h2>
+          <dl class="policy-list">
+            <div><dt>Island-wide delivery</dt><dd>2–3 working days, Rs 450/= flat. Free on orders over Rs 10,000/=.</dd></div>
+            <div><dt>Colombo same-day</dt><dd>Order stock pieces before noon and they reach you the same evening, Colombo 1–15.</dd></div>
+            <div><dt>Made-to-order</dt><dd>Custom prints ship in 5–7 working days. We email a proof first and press nothing until you approve it.</dd></div>
+            <div><dt>Returns</dt><dd>14 days on unworn stock pieces with tags attached. Your drop number is the receipt. Refunds go back the way you paid, within 5 working days of the piece reaching us.</dd></div>
+            <div><dt>Custom pieces</dt><dd>Made-to-order prints can't be returned for change of mind — they were made for you. Wrong size or a print fault on our side: we re-cut it, no argument.</dd></div>
+          </dl>
+        </section>
+
+        <section id="terms" class="policy-section">
+          <h2>Terms <em>&amp; conditions</em></h2>
+          <dl class="policy-list">
+            <div><dt>Prices</dt><dd>All prices are in Sri Lankan rupees (Rs /=) and include what it costs us to make the thing. The price on the page is the price — no surprise fees at checkout.</dd></div>
+            <div><dt>Stock counts</dt><dd>The number shown on each piece is the number in the room. When a run sells through we don't re-cut it, so "sold out" is permanent.</dd></div>
+            <div><dt>Colour</dt><dd>Runs are dyed in small vats, so shades shift slightly between drops. That variance is part of the product, not a defect.</dd></div>
+            <div><dt>Your artwork</dt><dd>Uploading a design for printing means you own it or have the right to use it. We'll decline jobs that infringe someone else's work — trademarks and logos included.</dd></div>
+            <div><dt>Order acceptance</dt><dd>An order is confirmed when we email your confirmation with drop numbers. If we can't fulfil something we refund it in full, immediately.</dd></div>
+          </dl>
+        </section>
+
+        <section id="privacy" class="policy-section">
+          <h2>Privacy</h2>
+          <dl class="policy-list">
+            <div><dt>What we collect</dt><dd>Your name, delivery address, phone and email — because parcels need them. Newsletter signups store one thing: your email.</dd></div>
+            <div><dt>What we don't</dt><dd>We run no ad trackers and sell no data. Your cart and theme preference live in your own browser's storage, not on our servers.</dd></div>
+            <div><dt>Your artwork</dt><dd>Uploaded designs are used only to print your order and are deleted from our press queue after 30 days.</dd></div>
+            <div><dt>Email</dt><dd>One email per drop, plus your order updates. Every send has an unsubscribe link that works the first time.</dd></div>
+            <div><dt>Questions</dt><dd>Write to <a href="contact.html">hello@laura.lk</a> and we'll show you exactly what we hold about you, or delete it.</dd></div>
+          </dl>
+        </section>
+
+      </div>
+
+    </main>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Story — LAURA</title>
+  <meta name="description" content="How LAURA went from one sampling table in Colombo to a numbered small-batch label.">
+  <meta name="theme-color" content="#fff5e4">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script>
+    try {
+      var t = localStorage.getItem("laura-theme")
+        || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.0/+esm",
+      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.15.0/ScrollTrigger/+esm",
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.25/+esm",
+      "@unseenco/taxi": "https://cdn.jsdelivr.net/npm/@unseenco/taxi@1.9.1/+esm"
+    }
+  }
+  </script>
+</head>
+<body>
+  <p id="route-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+  <div data-taxi>
+    <main id="main" data-taxi-view data-page="about">
+
+      <section class="about-hero">
+        <div class="container">
+          <p class="eyebrow">Our story</p>
+          <h1>Comfort you can <em>count</em>.</h1>
+          <p>One cutting table in Colombo. Eighty to two hundred pieces at a time. Every run numbered.</p>
+        </div>
+      </section>
+
+      <div class="container">
+        <section class="story-block">
+          <div class="story-copy">
+            <h2>It started with <em>one table</em></h2>
+            <p data-reveal>In 2024 we cut a hundred mesh jerseys on a single sampling table in Colombo, in a rose we mixed ourselves because nothing on the market was quite right. We numbered each one at the hem — there were only a hundred, so we could.</p>
+            <p data-reveal>They went in a weekend. Not because of countdown timers or invented scarcity, but because people liked knowing their jersey was 43 of 100.</p>
+          </div>
+          <div class="story-art" data-reveal>
+            <picture>
+              <source type="image/webp" srcset="assets/img/rose-19-lg.webp">
+              <img src="assets/img/rose-19-lg.jpg" alt="Rose pink mesh jersey with the number 19" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </section>
+
+        <section class="story-block">
+          <div class="story-copy">
+            <h2>Small runs, <em>on purpose</em></h2>
+            <p data-reveal>We could cut more. We don't. A run of 150 means we can check every seam ourselves, keep the print registration tight, and stand behind every label. It also means the rose shifts a shade between runs — Drop 01's is a touch warmer than our first sample. We think that's the point.</p>
+            <p data-reveal>The label inside your piece lists its drop number, how many were made, and where it was cut. That's the whole supply chain, printed where you can read it.</p>
+          </div>
+          <div class="story-art" data-reveal>
+            <picture>
+              <source type="image/webp" srcset="assets/img/court-white-lg.webp">
+              <img src="assets/img/court-white-lg.jpg" alt="White collared jersey with bronze panelling" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </section>
+      </div>
+
+      <section class="section-tight">
+        <div class="container">
+          <div class="section-head"><h2 data-reveal>What we <em>hold to</em></h2></div>
+          <div class="values-grid">
+            <div class="value-card care-label" data-reveal data-reveal-group="values">
+              <span class="care-hole" aria-hidden="true"></span>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4-3-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-3 8-7 11Z"/><path d="M12 21V10"/></svg>
+              <h3>Honest fabric</h3>
+              <p>Combed cotton, cotton piqué and athletic mesh. Weights printed on every page. No blends we can't explain.</p>
+            </div>
+            <div class="value-card care-label" data-reveal data-reveal-group="values">
+              <span class="care-hole" aria-hidden="true"></span>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 4v4l3-1.5L15 8V4"/></svg>
+              <h3>Real stock counts</h3>
+              <p>The number on the page is the number in the room. Sold out means sold out — no silent re-cuts.</p>
+            </div>
+            <div class="value-card care-label" data-reveal data-reveal-group="values">
+              <span class="care-hole" aria-hidden="true"></span>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8C19 15.6 12 20 12 20Z"/></svg>
+              <h3>Made with care</h3>
+              <p>Every seam checked by a person in Colombo. If yours arrives wrong we replace it — your drop number is the receipt.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div class="container cta-band-inner">
+          <h2 data-reveal>Drop 01 is still on the rail</h2>
+          <a href="shop.html" class="btn" data-reveal>Shop the collection</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
