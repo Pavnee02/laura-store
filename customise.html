@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Your Own — LAURA</title>
+  <meta name="description" content="Put your own design on a LAURA blank. Choose the garment, placement and print size in real centimetres — we check the resolution before you order.">
+  <meta name="theme-color" content="#fff5e4">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script>
+    try {
+      var t = localStorage.getItem("laura-theme")
+        || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.0/+esm",
+      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.15.0/ScrollTrigger/+esm",
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.25/+esm",
+      "@unseenco/taxi": "https://cdn.jsdelivr.net/npm/@unseenco/taxi@1.9.1/+esm"
+    }
+  }
+  </script>
+</head>
+<body>
+  <p id="route-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+  <div data-taxi>
+    <main id="main" data-taxi-view data-page="customise">
+
+      <header class="page-head container">
+        <p class="eyebrow">Made to order</p>
+        <h1>Design your <em>own</em></h1>
+        <p>Bring a design, pick a blank, and place it in real centimetres. We check the resolution before you pay — no surprises when it comes off the press.</p>
+      </header>
+
+      <div class="container customiser">
+
+        <!-- Preview -->
+        <section class="cz-stage" aria-label="Preview">
+          <div class="cz-stage-inner">
+            <div id="flat-stage" class="flat-stage"></div>
+            <p class="cz-view-label"><span id="view-label">Front view</span> · drawn to scale</p>
+          </div>
+          <p class="cz-stage-note">A technical flat, not a photo — the dashed box is your exact print area at real size.</p>
+        </section>
+
+        <!-- Controls -->
+        <section class="cz-controls" aria-label="Options">
+
+          <fieldset class="cz-step">
+            <legend><span class="cz-num">1</span> Blank</legend>
+            <div class="chip-row" id="garment-options"></div>
+            <p class="cz-fabric" id="custom-fabric"></p>
+          </fieldset>
+
+          <fieldset class="cz-step">
+            <legend><span class="cz-num">2</span> Colour · <span class="cz-legend-note" id="colour-name"></span></legend>
+            <div class="swatch-row" id="colour-options"></div>
+          </fieldset>
+
+          <fieldset class="cz-step">
+            <legend><span class="cz-num">3</span> Your design</legend>
+            <div class="dropzone" id="dropzone">
+              <input type="file" id="art-file" accept="image/png,image/jpeg,image/webp" class="visually-hidden">
+              <label for="art-file" class="dropzone-label">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+                </svg>
+                <span class="dropzone-title">Drop your design here, or <u>browse</u></span>
+                <span class="dropzone-fine">PNG, JPG or WebP · up to 12 MB · vector files by email</span>
+              </label>
+            </div>
+            <div id="art-report" hidden></div>
+          </fieldset>
+
+          <fieldset class="cz-step">
+            <legend><span class="cz-num">4</span> Placement</legend>
+            <div class="chip-row" id="placement-options"></div>
+          </fieldset>
+
+          <fieldset class="cz-step">
+            <legend><span class="cz-num">5</span> Print size</legend>
+            <div class="chip-row chip-row-grid" id="printsize-options"></div>
+          </fieldset>
+
+          <fieldset class="cz-step">
+            <legend><span class="cz-num">6</span> Garment size</legend>
+            <div class="size-options" id="size-options"></div>
+            <p class="cz-fine">Cut to order, so every size is available. Measurements match our <a href="shop.html">stock sizing</a>.</p>
+          </fieldset>
+
+          <div class="cz-buy">
+            <p class="custom-price" id="custom-price"></p>
+            <div class="pdp-buy-row">
+              <div class="qty-stepper">
+                <button type="button" id="qty-dec" aria-label="Decrease quantity">−</button>
+                <span id="qty-val" aria-live="polite">1</span>
+                <button type="button" id="qty-inc" aria-label="Increase quantity">+</button>
+              </div>
+              <button class="btn btn-primary" id="add-custom" type="button">Add to cart</button>
+            </div>
+            <p class="cz-fine">Made-to-order pieces ship in 5–7 working days. We email a print proof before we press.</p>
+          </div>
+
+        </section>
+      </div>
+
+      <section class="section-tight">
+        <div class="container">
+          <div class="section-head"><h2 data-reveal>How printing <em>works</em></h2></div>
+          <div class="values-grid">
+            <div class="value-card care-label" data-reveal data-reveal-group="how">
+              <span class="care-hole" aria-hidden="true"></span>
+              <h3>1 · You upload</h3>
+              <p>Any PNG, JPG or WebP. We read its real pixel size and tell you the largest it can print sharply — before you pay.</p>
+            </div>
+            <div class="value-card care-label" data-reveal data-reveal-group="how">
+              <span class="care-hole" aria-hidden="true"></span>
+              <h3>2 · We proof</h3>
+              <p>A print proof reaches your inbox within a day. Nothing goes on a garment until you reply yes.</p>
+            </div>
+            <div class="value-card care-label" data-reveal data-reveal-group="how">
+              <span class="care-hole" aria-hidden="true"></span>
+              <h3>3 · We press</h3>
+              <p>Direct-to-garment, water-based ink, cured and washed once. 5–7 working days, island-wide.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

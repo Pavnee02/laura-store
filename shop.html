@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — LAURA</title>
+  <meta name="description" content="Every LAURA piece in stock — jerseys, tees and polos from Drop 01.">
+  <meta name="theme-color" content="#fff5e4">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script>
+    try {
+      var t = localStorage.getItem("laura-theme")
+        || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.0/+esm",
+      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.15.0/ScrollTrigger/+esm",
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.25/+esm",
+      "@unseenco/taxi": "https://cdn.jsdelivr.net/npm/@unseenco/taxi@1.9.1/+esm"
+    }
+  }
+  </script>
+</head>
+<body>
+  <p id="route-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+  <div data-taxi>
+    <main id="main" data-taxi-view data-page="shop">
+
+      <header class="page-head container">
+        <p class="eyebrow item-count" id="shop-count">All pieces</p>
+        <h1 id="shop-title">The <em>whole</em> drop</h1>
+        <p id="shop-desc">Everything we have cut so far. Each piece shows what's actually left — when a run sells through, it's gone for good.</p>
+      </header>
+
+      <div class="filter-bar">
+        <div class="container filter-inner">
+          <button class="btn btn-secondary btn-compact filters-open-btn" id="filters-open">Filters</button>
+          <select class="filter-desktop" data-filter="category" aria-label="Filter by category"></select>
+          <select class="filter-desktop" data-filter="size" aria-label="Filter by size"></select>
+          <select class="filter-desktop" data-filter="colour" aria-label="Filter by colour"></select>
+          <button class="link-btn filter-desktop" data-clear-filters style="margin:0">Clear filters</button>
+
+          <select class="filter-sort" data-filter="sort" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="left">Fewest left</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="container shop-grid-wrap">
+        <div class="shop-grid" id="shop-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="care-label">
+            <span class="care-hole" aria-hidden="true"></span>
+            <p class="care-eyebrow">LAURA</p>
+            <p class="care-big">Nothing matches those filters</p>
+          </div>
+          <p>Runs are small — sometimes a size sells through before the rest.</p>
+          <button class="btn btn-primary" data-clear-filters>Clear filters</button>
+        </div>
+      </div>
+
+      <!-- Mobile filter sheet -->
+      <div class="sheet-scrim" id="sheet-scrim" hidden></div>
+      <div class="filter-sheet" id="filter-sheet" role="dialog" aria-modal="true" aria-label="Filters">
+        <h2>Filters</h2>
+        <div class="filter-group">
+          <label for="fs-category">Category</label>
+          <select id="fs-category" data-filter="category"></select>
+        </div>
+        <div class="filter-group">
+          <label for="fs-size">Size</label>
+          <select id="fs-size" data-filter="size"></select>
+        </div>
+        <div class="filter-group">
+          <label for="fs-colour">Colour</label>
+          <select id="fs-colour" data-filter="colour"></select>
+        </div>
+        <button class="btn btn-primary btn-block" id="sheet-apply">Show results</button>
+      </div>
+
+    </main>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAURA — Style Meets Comfort</title>
+  <meta name="description" content="LAURA — small-batch jerseys, tees and polos cut and printed in Sri Lanka. Drop 01 out now.">
+  <meta name="theme-color" content="#fff5e4">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <script>
+    // Resolve the theme before first paint so the page never flashes light.
+    try {
+      var t = localStorage.getItem("laura-theme")
+        || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preload" as="image" href="assets/img/flower-field.webp" type="image/webp">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.0/+esm",
+      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.15.0/ScrollTrigger/+esm",
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.25/+esm",
+      "@unseenco/taxi": "https://cdn.jsdelivr.net/npm/@unseenco/taxi@1.9.1/+esm"
+    }
+  }
+  </script>
+</head>
+<body>
+  <p id="route-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+  <div data-taxi>
+    <main id="main" data-taxi-view data-page="home">
+
+      <!-- Hero: full-bleed footage under everything, liquid shader on top.
+           The <img> is the no-JS / no-WebGL truth; the canvas makes it move. -->
+      <section class="hero-cinema">
+        <div class="hero-media" aria-hidden="true">
+          <picture>
+            <source type="image/webp" srcset="assets/img/flower-field.webp">
+            <img src="assets/img/flower-field.jpg" alt="" width="1920" height="1428" fetchpriority="high" decoding="async">
+          </picture>
+          <canvas id="liquid-canvas"></canvas>
+        </div>
+
+        <div class="container hero-cinema-inner">
+          <p class="glass-pill hero-badge">
+            <span class="hero-badge-chip">Drop 01</span>
+            Out now — five pieces, cut once
+          </p>
+          <h1>Style meets <em>comfort</em>.</h1>
+          <p class="hero-sub">Jerseys, tees and polos cut, printed and packed in Colombo. Small runs, real stock counts, and a price that stays the price.</p>
+          <div class="hero-ctas">
+            <a href="shop.html" class="btn btn-hero">Shop the drop</a>
+            <a href="shop.html?collection=new" class="btn btn-hero-glass">See what's new</a>
+          </div>
+          <div class="social-proof glass-pill">
+            <div class="avatar-stack" aria-hidden="true">
+              <span style="background:#850e35">A</span>
+              <span style="background:#ee6983">N</span>
+              <span style="background:#76410e">D</span>
+              <span style="background:#2a0a14">S</span>
+            </div>
+            <p><strong>Loved by 5,000+ customers</strong><br>4.9 average across 1,200 reviews</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust strip -->
+      <section class="trust-strip" aria-label="Why shop with LAURA">
+        <div class="container trust-inner">
+          <div class="trust-item" data-reveal data-reveal-group="trust">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4-3-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-3 8-7 11Z"/><path d="M12 21V10"/></svg>
+            <p>Premium cotton &amp; mesh<small>190–260 gsm, pre-washed</small></p>
+          </div>
+          <div class="trust-item" data-reveal data-reveal-group="trust">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 4v4l3-1.5L15 8V4"/></svg>
+            <p>Small-batch drops<small>80–200 pieces, never re-cut</small></p>
+          </div>
+          <div class="trust-item" data-reveal data-reveal-group="trust">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>
+            <p>Free delivery over Rs 10,000/=<small>Island-wide in 2–3 days</small></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured collection -->
+      <section class="section" aria-labelledby="featured-heading">
+        <div class="container">
+          <div class="section-head">
+            <div data-reveal>
+              <p class="eyebrow">Featured</p>
+              <h2 id="featured-heading">The <em>drop</em></h2>
+            </div>
+            <a class="link-arrow" href="shop.html" data-reveal>View all →</a>
+          </div>
+          <div class="card-scroller" id="featured-scroller"></div>
+        </div>
+      </section>
+
+      <!-- Featured look -->
+      <section class="editorial" aria-labelledby="look-heading">
+        <div class="container editorial-grid">
+          <div class="editorial-look" id="editorial-look" data-reveal></div>
+          <div class="editorial-copy">
+            <p class="eyebrow" data-reveal>Featured look</p>
+            <h2 id="look-heading" data-reveal>Heavy cotton, <em>white collar</em></h2>
+            <p data-reveal>Two hundred and sixty grams of piqué with a crisp white collar and twill-taped shoulders. Eighty were cut. We won't cut it again.</p>
+            <a href="product.html?id=field-green" class="btn btn-primary" data-reveal>Shop this look</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Best sellers -->
+      <section class="section" aria-labelledby="best-heading">
+        <div class="container">
+          <div class="section-head">
+            <div data-reveal>
+              <p class="eyebrow">Best sellers</p>
+              <h2 id="best-heading">The ones that <em>go first</em></h2>
+            </div>
+            <a class="link-arrow" href="shop.html?collection=best" data-reveal>View all →</a>
+          </div>
+          <div class="product-grid" id="best-grid"></div>
+        </div>
+      </section>
+
+      <!-- About teaser -->
+      <section class="section-tight" aria-labelledby="about-heading">
+        <div class="container about-teaser-grid">
+          <div class="about-art" data-reveal>
+            <picture>
+              <source type="image/webp" srcset="assets/img/varsity-23-lg.webp">
+              <img src="assets/img/varsity-23-lg.jpg" alt="Pink and white varsity jersey laid flat" width="900" height="1125" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="about-teaser-copy">
+            <p class="eyebrow" data-reveal>Our story</p>
+            <h2 id="about-heading" data-reveal>Cut in Colombo, <em>numbered by hand</em></h2>
+            <p data-reveal>LAURA started with one sampling table and a hundred metres of mesh. We still work the same way: small runs, honest fabric, and a label that tells you exactly how many exist.</p>
+            <a href="about.html" class="btn btn-secondary" data-reveal>Read our story</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Newsletter -->
+      <section class="newsletter" aria-labelledby="news-heading">
+        <div class="container newsletter-inner">
+          <div data-reveal>
+            <h2 id="news-heading">First look at Drop 02</h2>
+            <p>One email when a drop lands. That's the whole newsletter.</p>
+          </div>
+          <form class="newsletter-form" data-newsletter data-reveal>
+            <label class="visually-hidden" for="home-email">Email address</label>
+            <input type="email" id="home-email" placeholder="you@example.lk" required>
+            <button type="submit" class="btn btn-primary">Sign up</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
