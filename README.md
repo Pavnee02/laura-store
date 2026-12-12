@@ -18,7 +18,7 @@ A concept online store for a small Sri Lankan clothing label, built as a portfol
 
 ## Built with
 
-HTML · CSS · JavaScript (ES modules, no build step) · WebGL · [GSAP](https://gsap.com) · [Lenis](https://lenis.darkroom.engineering) · [Taxi.js](https://taxi.js.org)
+HTML · CSS · JavaScript (ES modules, no build step) · WebGL · [GSAP](https://gsap.com) · [Lenis](https://lenis.dev) · [Taxi.js](https://taxi.js.org)
 
 ## Run it locally
 
@@ -33,10 +33,12 @@ Then open http://localhost:4173.
 ```
 index.html, shop.html, product.html, customise.html, checkout.html, ...
 css/styles.css     all styles
+js/main.js         page router and transitions
 js/data.js         product catalogue and prices
+js/custom.js       design-your-own sizes and print rules
 js/cart.js         cart state
 js/pages/          one script per page
-js/fx/             WebGL hero, page transitions, theme
+js/fx/             WebGL hero, smooth scroll, fly-to-cart, theme
 js/ui/             shared pieces: header, product cards, forms, toasts
 assets/            images, video, icons
 ```
